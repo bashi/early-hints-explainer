@@ -70,6 +70,18 @@ Content-Type: text/html; charset=utf-8
 
 Time to finish rendering the page could be improved when preloading `style.css` finished earlier.
 
+## Media queries
+
+The `Link` header field in a 103 response can also include a `media` parameter so that hinted preloads are conditional on the client's environment, the same way [responsive preloads](https://web.dev/preload-responsive-images/) are expressed in HTML.
+
+```
+HTTP/1.1 103 Early Hints
+Link: <image-mobile.jpg>; rel="preload"; as="image"; media="(max-width: 640px)"
+Link: <image-desktop.jpg>; rel="preload"; as="image"; media="(min-width: 640px)"
+```
+
+The same `media` parameter can be used for other hintable resources such as web fonts, so a font can be preloaded only on desktop.
+
 ## Fetch and HTML integration
 
 Currently there is no integration with the [Fetch](https://fetch.spec.whatwg.org/), [HTML](https://html.spec.whatwg.org/multipage/) and/or [Preload](https://w3c.github.io/preload/). We plan to work on the followings.
